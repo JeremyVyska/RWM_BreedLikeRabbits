@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<!-- Rabbit modification : Wildness (ease to tame).
+	     RimWorld 1.6 moved wildness from race/wildness to the Wildness stat.
+	     Check which one this game version has, so one patch works on every version. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/StatDef[defName="Wildness"]</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/statBases/Wildness</xpath>
+			<value>
+				<Wildness>0.5</Wildness>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/race/wildness</xpath>
+			<value>
+				<wildness>0.5</wildness>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Rabbit modification : Mean Between Hours to mate -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/race/mateMtbHours</xpath>
+		<value>
+			<mateMtbHours>0.1</mateMtbHours>
+		</value>
+	</Operation>
+
+	<!-- Rabbit modification : Gestation Period Days -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/race/gestationPeriodDays</xpath>
+		<value>
+			<gestationPeriodDays>4.5</gestationPeriodDays>
+		</value>
+	</Operation>
+
+	<!-- Rabbit modification : Grow up twice as fast (vanilla: juvenile at 0.1 years, adult at 0.2222) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/race/lifeStageAges/li[def="AnimalJuvenile"]/minAge</xpath>
+		<value>
+			<minAge>0.05</minAge>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/race/lifeStageAges/li[def="AnimalAdult"]/minAge</xpath>
+		<value>
+			<minAge>0.1111</minAge>
+		</value>
+	</Operation>
+
+	<!-- Rabbit modification : Litter Sizes (4.5 to 9, mostly 6 to 7) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[contains(@Name,"BaseHare")]/race/litterSizeCurve/points</xpath>
+		<value>
+			<points>
+				<li>(4.5, 0)</li>
+				<li>(6, 1)</li>
+				<li>(7, 1)</li>
+				<li>(9, 0)</li>
+			</points>
+		</value>
+	</Operation>
+</Patch>
